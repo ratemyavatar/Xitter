@@ -1,0 +1,4 @@
+import Link from "next/link";
+import { XitterMark } from "@/components/logo";
+
+export default function TermsPage() { return <main style={{ maxWidth: 760, margin: "0 auto", padding: "32px 24px 80px" }}><Link href="/"><XitterMark/></Link><h1>Terms of Service</h1><p className="muted">Last updated August 13, 2026</p><h2>Using Xitter</h2><p>Xitter is a self-hosted social application. The owner of each deployment is responsible for its users, content, moderation, backups, and applicable law.</p><h2>Your content</h2><p>You retain ownership of content you publish. You grant the deployment permission to store, process, and display that content so the service can operate.</p><h2>Acceptable use</h2><p>Do not use Xitter for unlawful activity, harassment, impersonation, credential theft, malware, spam, or attempts to compromise the service.</p><h2>No affiliation</h2><p>Xitter is an independent project and is not affiliated with or endorsed by X Corp.</p></main>; }
