@@ -34,7 +34,7 @@ git clone <repository-url> /opt/xitter
 cd /opt/xitter
 cp .env.example .env
 SECRET=$(openssl rand -hex 32)
-printf 'SESSION_SECRET=%s\nDATABASE_PATH=/app/data/xitter.db\nAPP_URL=https://social.example.com\nPORT=3000\n' "$SECRET" > .env
+printf 'SESSION_SECRET=%s\nDATABASE_PATH=/app/data/xitter.db\nAPP_URL=https://social.example.com\nCOOKIE_SECURE=true\nPORT=3000\n' "$SECRET" > .env
 chmod 600 .env
 docker compose up -d --build
 curl http://127.0.0.1:3000/api/health

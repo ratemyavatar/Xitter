@@ -5,6 +5,7 @@ import type { User } from "@/lib/types";
 
 const COOKIE_NAME = "xitter_session";
 const key = new TextEncoder().encode(process.env.SESSION_SECRET ?? "development-only-xitter-secret-change-me");
+const secureCookies = process.env.COOKIE_SECURE === "true" || (process.env.COOKIE_SECURE !== "false" && (process.env.APP_URL ?? "").startsWith("https://"));
 
 export async function createSessionToken(userId: string): Promise<string> {
   return new SignJWT({ sub: userId })
@@ -21,7 +22,7 @@ export async function setSession(userId: string) {
   store.set(COOKIE_NAME, await createSessionToken(userId), {
     httpOnly: true,
     sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
+    secure: secureCookies,
     path: "/",
     maxAge: 60 * 60 * 24 * 30,
   });
@@ -29,7 +30,7 @@ export async function setSession(userId: string) {
 
 export async function clearSession() {
   const store = await cookies();
-  store.set(COOKIE_NAME, "", { httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production", path: "/", maxAge: 0 });
+  store.set(COOKIE_NAME, "", { httpOnly: true, sameSite: "lax", secure: secureCookies, path: "/", maxAge: 0 });
 }
 
 export async function getSessionUserId(): Promise<string | null> {
